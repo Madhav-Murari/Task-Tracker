@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+{% block title %} Home {% endblock title %}
+{% block body %}
+
+<div class="container my-4">
+
+    <!-- Add Todo Card -->
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+            <h4 class="card-title mb-3"><i class="bi bi-plus-circle"></i> Add a Todo</h4>
+            <form action="/" method="POST">
+                <div class="mb-3">
+                    <label for="title" class="form-label">Todo Title</label>
+                    <input type="text" class="form-control rounded-pill" name="title" id="title" required>
+                </div>
+                <div class="mb-3">
+                    <label for="desc" class="form-label">Todo Description</label>
+                    <input type="text" class="form-control rounded-pill" name="desc" id="desc">
+                </div>
+                <button type="submit" class="btn btn-dark w-100"><i class="bi bi-save"></i> Save Todo</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Todo List -->
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <h4 class="card-title mb-3"><i class="bi bi-list-task"></i> Your Todos</h4>
+
+            {% if allTodo|length == 0 %}
+                <div class="alert alert-secondary text-center" role="alert">
+                    <i class="bi bi-info-circle"></i> No Todos found. Add your first todo now!
+                </div>
+            {% else %}
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+                        <thead class="table-dark">
+                            <tr>
+                                <th>#</th>
+                                <th>Title</th>
+                                <th>Description</th>
+                                <th>Created</th>
+                                <th class="text-center">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for todo in allTodo %}
+                            <tr>
+                                <td>{{loop.index}}</td>
+                                <td>{{todo.title}}</td>
+                                <td>{{todo.desc}}</td>
+                                <td>{{todo.date_created.strftime('%d %b %Y, %I:%M %p')}}</td>
+                                <td class="text-center">
+                                    <a href="/update/{{todo.sno}}" class="btn btn-sm btn-outline-primary mx-1">
+                                        <i class="bi bi-pencil-square"></i> Update
+                                    </a>
+                                    <a href="/delete/{{todo.sno}}" class="btn btn-sm btn-outline-danger mx-1">
+                                        <i class="bi bi-trash"></i> Delete
+                                    </a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+{% endblock body %}
